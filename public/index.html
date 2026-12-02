@@ -741,8 +741,8 @@ float dif=pow(clamp((mix(lam,ls*.5,.35)+.04)/1.04,0.,1.),1.1);
 col=alb*(1.02*dif)*vec3(1.,.975,.94)+alb*vec3(.065,.072,.09)*(1.-smoothstep(0.,.25,dif));
 col*=(1.+uLv*.15)*(1.-uDim*.22);
 col+=vec3(.9,.85,.76)*pow(1.-v.z,3.)*.04*dif*(1.+uLv);}
-float halo=exp(-max(rr-1.,0.)*(9.-uLv*3.5-uMic*2.5))*(.07+uLv*.3+uMic*.18)*(1.-body);
-gl_FragColor=vec4(col*body+vec3(.93,.88,.78)*halo*.85,clamp(body+halo*.85,0.,1.));}`;
+float hm=max(rr-1.,0.);float halo=(exp(-hm*(3.6-uLv*1.2-uMic*.8))*(.4+uLv*.3+uMic*.15)+exp(-hm*14.)*.38)*(1.-body);
+gl_FragColor=vec4(col*body+vec3(.9,.9,.86)*halo*.9,clamp(body+halo*.8,0.,1.));}`;
 const SUN_FS=SKY_COMMON+`
 /* convection granules: bright domes with dark lanes, slowly boiling */
 float gran(vec3 q,float t){vec3 c=floor(q),f=q-c;float d1=8.,d2=8.;
@@ -753,14 +753,14 @@ float spot(vec3 p,vec3 c,float s,float sd){vec2 pa=polar(p,c);float r=pa.x/(s*(1
 if(r>1.25)return 1.;float fil=.5+.28*n2(vec2(pa.y*46.,r*3.+sd));
 float pen=mix(fil,1.,smoothstep(.85,1.2,r));float um=mix(.1+.04*n2(vec2(pa.y*9.,sd)),pen,smoothstep(.36,.5,r));return um;}
 void main(){
-vec2 d=(gl_FragCoord.xy-uC)/uR;float rr=length(d),aa=1.4/uR,body=1.-smoothstep(1.-aa,1.+aa,rr);float a=atan(d.y,d.x),hgt=max(rr-1.,0.);
+vec2 d=(gl_FragCoord.xy-uC)/uR;float rr=length(d),body=1.-smoothstep(.93,1.04,rr);float a=atan(d.y,d.x),hgt=max(rr-1.,0.);
 vec3 col=vec3(0.);
-if(rr<1.01){
-vec3 v=vec3(d,sqrt(max(0.,1.-dot(d,d))));vec3 p=uRot*v;float mu=v.z;
+if(rr<1.04){
+vec3 v=vec3(d,sqrt(max(0.,1.-min(dot(d,d),1.))));vec3 p=uRot*v;float mu=v.z;
 float g=gran(p*17.,uT)*.7+gran(p*38.+9.,uT*1.3)*.3;
 float sg=fb(p*3.5+uT*.01);
 float sp=spot(p,normalize(vec3(.35,.22,.91)),.1,1.)*spot(p,normalize(vec3(.5,.14,.85)),.05,5.)*spot(p,normalize(vec3(.42,.3,.86)),.03,21.)*spot(p,normalize(vec3(-.42,-.25,.87)),.055,9.)*spot(p,normalize(vec3(-.3,.3,-.9)),.08,13.)*spot(p,normalize(vec3(.8,-.2,-.55)),.05,17.);
-vec3 core=vec3(1.,.95,.8),mid=vec3(1.,.7,.28),limb=vec3(.85,.28,.04);
+vec3 core=vec3(1.,.95,.8),mid=vec3(1.,.7,.28),limb=vec3(1.,.5,.12);
 vec3 base=mix(limb,mid,smoothstep(0.,.55,mu));base=mix(base,core,smoothstep(.45,1.,mu)*.85);
 float I=1.-.6*(1.-mu)-.14*(1.-mu)*(1.-mu);
 col=base*(.25+.75*I)*(.93+.1*g)*(.94+.1*sg);
@@ -775,7 +775,7 @@ float reach=.5+.3*fb(vec3(cs*1.6+7.,ft*.15))+uLv*.22+uMic*.08;
 float fire=clamp((fl-.2)*2.3-hgt/reach,0.,1.)*(1.-body);fire=pow(fire,1.3);
 vec3 fc=mix(vec3(.55,.06,.01),vec3(1.,.38,.06),smoothstep(0.,.35,fire));fc=mix(fc,vec3(1.,.82,.45),smoothstep(.35,.8,fire));fc=mix(fc,vec3(1.,.97,.86),smoothstep(.8,1.,fire));
 /* chromosphere rim + prominences */
-float chrom=exp(-hgt*80.)*(.75+.5*n2(vec2(a*70.,uT*.5)))*(1.-body);
+float chrom=exp(-hgt*28.)*(.55+.35*n2(vec2(a*70.,uT*.5)))*(1.-body);
 float win=smoothstep(.55,.95,sin(a*3.+1.1))+smoothstep(.75,.98,sin(a*5.-2.));
 float pm=fb(vec3(cs*6.+.3*sin(uT*.1),hgt*11.-uT*.06));float prom=smoothstep(.56,.78,pm)*exp(-hgt*10.)*win*(1.-body);
 /* light: hot inner bloom + wide soft glow + faint long rays */
