@@ -7,16 +7,16 @@
 <meta name="description" content="ตอบ 30 ข้อ แล้วดูอนาคตของคุณก่อนตัดสินใจกู้เงิน">
 <meta property="og:title" content="your future"><meta property="og:description" content="จำลองอนาคตของคุณก่อนตัดสินใจกู้เงิน">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'YF Thai';font-weight:300 400;src:local('Sukhumvit Set Text'),local('SukhumvitSet-Text'),local('Sukhumvit Set Light'),local('SukhumvitSet-Light');unicode-range:U+0E00-0E7F}
 @font-face{font-family:'YF Thai';font-weight:500;src:local('Sukhumvit Set Medium'),local('SukhumvitSet-Medium');unicode-range:U+0E00-0E7F}
 @font-face{font-family:'YF Thai';font-weight:600;src:local('Sukhumvit Set SemiBold'),local('SukhumvitSet-SemiBold');unicode-range:U+0E00-0E7F}
 @font-face{font-family:'YF Thai';font-weight:700 900;src:local('Sukhumvit Set Bold'),local('SukhumvitSet-Bold');unicode-range:U+0E00-0E7F}
-:root{--ff:'YF Thai',-apple-system,BlinkMacSystemFont,'SF Pro Text','Anuphan','Helvetica Neue',system-ui,sans-serif}
-:root{--bg:#eef3fb;--bg2:#dfe9f8;--card:rgba(255,255,255,.78);--bd:rgba(20,50,100,.14);--tx:#0c1b33;--mu:#51617d;--ac:#0e9f8e;--ac2:#2f6bff;--opt:rgba(20,50,100,.06);--warn:#b4571a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050b1a;--bg2:#0a1630;--card:rgba(14,26,52,.72);--bd:rgba(140,180,255,.16);--tx:#eaf1ff;--mu:#9fb2d4;--ac:#2fd9c3;--ac2:#5b8cff;--opt:rgba(140,180,255,.07);--warn:#ffb46b;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#050b1a;--bg2:#0a1630;--card:rgba(14,26,52,.72);--bd:rgba(140,180,255,.16);--tx:#eaf1ff;--mu:#9fb2d4;--ac:#2fd9c3;--ac2:#5b8cff;--opt:rgba(140,180,255,.07);--warn:#ffb46b;color-scheme:dark}
+:root{--ff:'YF Thai',-apple-system,BlinkMacSystemFont,'Inter','Prompt','Helvetica Neue',sans-serif}
+:root{--bg:#eef3fb;--bg2:#dfe9f8;--card:rgba(255,255,255,.78);--bd:rgba(20,50,100,.14);--tx:#000;--mu:rgba(60,60,67,.6);--ac:#0e9f8e;--ac2:#2f6bff;--opt:rgba(20,50,100,.06);--warn:#b4571a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050b1a;--bg2:#0a1630;--card:rgba(14,26,52,.72);--bd:rgba(140,180,255,.16);--tx:#fff;--mu:rgba(235,235,245,.6);--ac:#2fd9c3;--ac2:#5b8cff;--opt:rgba(140,180,255,.07);--warn:#ffb46b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#050b1a;--bg2:#0a1630;--card:rgba(14,26,52,.72);--bd:rgba(140,180,255,.16);--tx:#fff;--mu:rgba(235,235,245,.6);--ac:#2fd9c3;--ac2:#5b8cff;--opt:rgba(140,180,255,.07);--warn:#ffb46b;color-scheme:dark}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100%;font-family:var(--ff);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;color:var(--tx);background:var(--bg);overflow-x:hidden}
@@ -222,7 +222,7 @@ textarea{border-radius:22px;padding:16px;background:linear-gradient(150deg,var(-
 .disc{margin:10px 0 0;font-size:11.5px;color:var(--mu);line-height:1.5;max-width:420px}
 /* premium type + explainer visuals */
 h1,h2,h3,h4,.kin,.topic .tw,.logo,.lg,.btn,.vn,.vt,.tag,.gol,.go,.vis h4,.sum b,.tile b{font-family:var(--ff);letter-spacing:-.2px}
-.kin{font-weight:700;letter-spacing:-.6px}
+.kin{font-weight:600;letter-spacing:-.6px}
 h1,h2,h3,h4,.topic .tw,.logo,.lg,.btn,.vn,.vt,.tag,.gol,.go,.vis h4,.sum b,.tile b{letter-spacing:-.02em}
 .topic{padding:7px 20px 7px 7px;gap:12px;border:1px solid transparent;background:linear-gradient(150deg,var(--g1),var(--g2)) padding-box,linear-gradient(120deg,var(--ac),transparent 40%,transparent 60%,var(--ac2)) border-box}
 .topic .em{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:linear-gradient(150deg,color-mix(in srgb,var(--ac) 35%,transparent),color-mix(in srgb,var(--ac2) 30%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
@@ -710,14 +710,14 @@ float h0=H(p);vec3 t1=normalize(cross(p,vec3(.001,1.,0.)));vec3 t2=cross(p,t1);f
 float g1=(H(normalize(p+e*t1))-h0)/e,g2=(H(normalize(p+e*t2))-h0)/e;
 vec3 n=normalize(p-.011*(g1*t1+g2*t2));vec3 nv=uInv*n;
 float m=fb(p*1.5+2.);float mar=smoothstep(.47,.6,m);
-vec3 alb=mix(vec3(.6,.585,.56),vec3(.3,.29,.28),mar*.85);
-alb*=.82+.3*fb(p*13.);alb*=1.+.1*clamp(h0,0.,1.);alb*=.9;
-float dif=max(dot(nv,normalize(vec3(-.45,.35,.82))),0.);
-col=alb*(.1+1.05*dif)*vec3(1.,.985,.96);
-col*=(1.+uLv*.22)*(1.-uDim*.25);
-col+=vec3(.85,.88,.95)*pow(1.-v.z,3.)*.12*(1.+uLv);}
-float halo=exp(-max(rr-1.,0.)*(7.-uLv*3.-uMic*2.))*(.16+uLv*.42+uMic*.25)*(1.-body);
-gl_FragColor=vec4(col*body+vec3(.86,.9,1.)*halo*.85,clamp(body+halo*.85,0.,1.));}`;
+vec3 alb=mix(vec3(.5,.48,.45),vec3(.2,.195,.19),mar*.85);
+alb*=.84+.26*fb(p*13.);alb*=1.+.08*clamp(h0,0.,1.);alb*=.85;
+float dif=pow(clamp((dot(nv,normalize(vec3(-.72,.38,.5)))+.06)/1.06,0.,1.),1.15);
+col=alb*(.92*dif)*vec3(1.,.965,.91)+alb*vec3(.055,.06,.075)*(1.-dif);
+col*=(1.+uLv*.15)*(1.-uDim*.22);
+col+=vec3(.9,.85,.76)*pow(1.-v.z,3.)*.045*dif*(1.+uLv);}
+float halo=exp(-max(rr-1.,0.)*(9.-uLv*3.5-uMic*2.5))*(.07+uLv*.3+uMic*.18)*(1.-body);
+gl_FragColor=vec4(col*body+vec3(.93,.88,.78)*halo*.85,clamp(body+halo*.85,0.,1.));}`;
 function orbFallback(stg){if(!stg.querySelector('.orbf')){const f=document.createElement('div');f.className='orbf';stg.prepend(f)}AV={start(){},stop(){}}}
 function initAvatar(){if(AV){AV.start();return}const stg=document.getElementById('stage');
 const cv=document.createElement('canvas');const gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
