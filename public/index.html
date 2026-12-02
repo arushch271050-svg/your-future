@@ -7,14 +7,19 @@
 <meta name="description" content="ตอบ 30 ข้อ แล้วดูอนาคตของคุณก่อนตัดสินใจกู้เงิน">
 <meta property="og:title" content="your future"><meta property="og:description" content="จำลองอนาคตของคุณก่อนตัดสินใจกู้เงิน">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Kanit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'YF Thai';font-weight:300 400;src:local('Sukhumvit Set Text'),local('SukhumvitSet-Text'),local('Sukhumvit Set Light'),local('SukhumvitSet-Light');unicode-range:U+0E00-0E7F}
+@font-face{font-family:'YF Thai';font-weight:500;src:local('Sukhumvit Set Medium'),local('SukhumvitSet-Medium');unicode-range:U+0E00-0E7F}
+@font-face{font-family:'YF Thai';font-weight:600;src:local('Sukhumvit Set SemiBold'),local('SukhumvitSet-SemiBold');unicode-range:U+0E00-0E7F}
+@font-face{font-family:'YF Thai';font-weight:700 900;src:local('Sukhumvit Set Bold'),local('SukhumvitSet-Bold');unicode-range:U+0E00-0E7F}
+:root{--ff:'YF Thai',-apple-system,BlinkMacSystemFont,'SF Pro Text','Anuphan','Helvetica Neue',system-ui,sans-serif}
 :root{--bg:#eef3fb;--bg2:#dfe9f8;--card:rgba(255,255,255,.78);--bd:rgba(20,50,100,.14);--tx:#0c1b33;--mu:#51617d;--ac:#0e9f8e;--ac2:#2f6bff;--opt:rgba(20,50,100,.06);--warn:#b4571a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050b1a;--bg2:#0a1630;--card:rgba(14,26,52,.72);--bd:rgba(140,180,255,.16);--tx:#eaf1ff;--mu:#9fb2d4;--ac:#2fd9c3;--ac2:#5b8cff;--opt:rgba(140,180,255,.07);--warn:#ffb46b;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#050b1a;--bg2:#0a1630;--card:rgba(14,26,52,.72);--bd:rgba(140,180,255,.16);--tx:#eaf1ff;--mu:#9fb2d4;--ac:#2fd9c3;--ac2:#5b8cff;--opt:rgba(140,180,255,.07);--warn:#ffb46b;color-scheme:dark}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100%;font-family:'Anuphan','Noto Sans Thai',system-ui,sans-serif;color:var(--tx);background:var(--bg);overflow-x:hidden}
+body{margin:0;min-height:100%;font-family:var(--ff);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;color:var(--tx);background:var(--bg);overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .sky{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 50% at 80% 0%,color-mix(in srgb,var(--ac2) 35%,transparent),transparent 70%),radial-gradient(50% 45% at 10% 100%,color-mix(in srgb,var(--ac) 28%,transparent),transparent 70%),linear-gradient(180deg,var(--bg),var(--bg2));animation:drift 14s ease-in-out infinite alternate}
 @keyframes drift{to{filter:hue-rotate(18deg) brightness(1.08)}}
@@ -175,6 +180,9 @@ textarea{border-radius:22px;padding:16px;background:linear-gradient(150deg,var(-
 .cv.idle .lg{display:flex}.cv.idle .cvh .prog,.cv.idle .cvh small{display:none}
 .stage{position:relative;flex:1;min-height:0;max-width:680px;width:100%;margin:0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .stage canvas{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%}
+.stage .glow{display:none}
+.orbf{position:absolute;left:50%;top:47%;z-index:1;width:min(60%,60vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 30% 40%,#3d3c3a 0 7%,transparent 8%),radial-gradient(circle at 62% 30%,#4a4946 0 5%,transparent 6%),radial-gradient(circle at 55% 66%,#444340 0 10%,transparent 11%),radial-gradient(circle at 36% 30%,#cfccc6,#9a9792 45%,#5e5c58 80%,#2e2d2b);box-shadow:0 0 50px rgba(210,220,240,.35);animation:orbb 3.2s ease-in-out infinite}
+@keyframes orbb{50%{transform:translate(-50%,-50%) scale(1.04)}}
 .stage .glow{position:absolute;left:50%;bottom:2%;width:60%;height:14%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 45%,transparent),transparent);filter:blur(8px);pointer-events:none;z-index:0}
 /* topic motion card */
 .topic{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:10px;max-width:calc(100% - 28px);padding:8px 18px 8px 10px;border-radius:999px;background:linear-gradient(150deg,var(--g1),var(--g2));border:1px solid var(--gt);box-shadow:inset 0 1.5px 0 var(--ge),0 12px 30px var(--gs);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);pointer-events:none;animation:tin .5s cubic-bezier(.2,1.3,.3,1)}
@@ -213,15 +221,16 @@ textarea{border-radius:22px;padding:16px;background:linear-gradient(150deg,var(-
 .resume{margin-top:10px;background:none;border:0;color:var(--ac);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px}
 .disc{margin:10px 0 0;font-size:11.5px;color:var(--mu);line-height:1.5;max-width:420px}
 /* premium type + explainer visuals */
-h1,h2,h3,h4,.kin,.topic .tw,.logo,.lg,.btn,.vn,.vt,.tag,.gol,.go,.vis h4,.sum b,.tile b{font-family:'Kanit','Anuphan',sans-serif;letter-spacing:-.2px}
-.kin{font-weight:800}
+h1,h2,h3,h4,.kin,.topic .tw,.logo,.lg,.btn,.vn,.vt,.tag,.gol,.go,.vis h4,.sum b,.tile b{font-family:var(--ff);letter-spacing:-.2px}
+.kin{font-weight:700;letter-spacing:-.6px}
+h1,h2,h3,h4,.topic .tw,.logo,.lg,.btn,.vn,.vt,.tag,.gol,.go,.vis h4,.sum b,.tile b{letter-spacing:-.02em}
 .topic{padding:7px 20px 7px 7px;gap:12px;border:1px solid transparent;background:linear-gradient(150deg,var(--g1),var(--g2)) padding-box,linear-gradient(120deg,var(--ac),transparent 40%,transparent 60%,var(--ac2)) border-box}
 .topic .em{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:linear-gradient(150deg,color-mix(in srgb,var(--ac) 35%,transparent),color-mix(in srgb,var(--ac2) 30%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
 .topic .tw{font-weight:600;font-size:17.5px}
 .vis{position:absolute;left:10px;bottom:10px;z-index:3;width:min(58%,300px);padding:12px 12px 10px;border-radius:24px;color:#fff;background:linear-gradient(160deg,rgba(18,30,62,.86),rgba(10,18,40,.8));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 24px 50px rgba(0,0,0,.35);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;transform:translateX(-24px) scale(.94);filter:blur(6px);transition:opacity .45s,transform .55s cubic-bezier(.2,1.3,.3,1),filter .45s;cursor:pointer}
 .vis.in{opacity:1;transform:none;filter:none}
 .vis h4{margin:2px 4px 6px;font-size:16px;font-weight:700;line-height:1.3;background:linear-gradient(90deg,#fff,#bfe9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.vis svg{display:block;width:100%;height:auto;font-family:'Kanit','Anuphan',sans-serif}
+.vis svg{display:block;width:100%;height:auto;font-family:var(--ff)}
 .vis p{margin:6px 4px 0;font-size:12.5px;line-height:1.45;color:#c9d6ee}
 @media (prefers-reduced-motion:reduce){.kin span,.kin2,.go,.gol,.topic,.topic .em,.topic .tw span{animation:none!important;opacity:1}}
 </style>
@@ -249,7 +258,6 @@ h1,h2,h3,h4,.kin,.topic .tw,.logo,.lg,.btn,.vn,.vt,.tag,.gol,.go,.vis h4,.sum b,
 <button class="btn fin" id="fin" hidden>▶ ดูผลอนาคตของคุณ</button>
 <div class="ctl"><button class="rb mic" id="mic" aria-label="เปิดหรือปิดไมค์">🎙️</button><button class="rb end" id="hang" aria-label="จบการคุย">✕</button></div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 const R='เลือกข้อที่ใกล้เคียงที่สุด';
 const Q=[
@@ -645,7 +653,7 @@ document.getElementById('stage').onclick=interrupt;
 document.getElementById('vrt').onclick=async()=>{VFX.hidden=true;reconnects=0;ensureAudio();if(!micStream){setV('ขออนุญาตใช้ไมค์…');try{await startMic()}catch(x){return voiceFail('ยังใช้ไมค์ไม่ได้ ลองเปิดสิทธิ์ไมค์ในตั้งค่าเบราว์เซอร์ หรือใช้แบบกดเลือกตอบแทน',x)}}if(live)return;openWS(KICK_RESUME)};
 document.getElementById('vfm').onclick=()=>{const m=missing();endCall();go(m.length?m[0]:Q.length,600)};
 setInterval(()=>{if(!inCall)return;const talk=aiTurn||aiSpeaking();MIC.classList.toggle('on',micOn&&micLv>.02&&!talk);MIC.style.setProperty('--lv',(1+Math.min(.3,micLv*3)).toFixed(3));
-if(!live||!VFX.hidden)return;if(talk)setV('กำลังพูด… แตะที่ตัวละครเพื่อพูดแทรก');else if(!micOn)setV('ปิดไมค์อยู่ แตะ 🔇 เพื่อเปิด');else setV(missing().length?'ฟังอยู่ครับ พูดได้เลย ค่อยๆ เล่าได้':'ครบแล้ว กดปุ่มด้านล่างเพื่อดูผล')},150);
+if(!live||!VFX.hidden)return;if(talk)setV('กำลังพูด… แตะที่พระจันทร์เพื่อพูดแทรก');else if(!micOn)setV('ปิดไมค์อยู่ แตะ 🔇 เพื่อเปิด');else setV(missing().length?'ฟังอยู่ครับ พูดได้เลย ค่อยๆ เล่าได้':'ครบแล้ว กดปุ่มด้านล่างเพื่อดูผล')},150);
 /* animated explainer visuals shown beside the advisor */
 const C1='#2fd9c3',C2='#5b8cff',CR='#ff6b78',CY='#ffd24d',CW='#ffffff';
 const tx=(x,y,s,t,c,a,extra)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c||CW}" text-anchor="${a||'middle'}" ${extra||''}>${t}</text>`;
@@ -670,107 +678,79 @@ let visT=0;const VISEL=document.getElementById('vis');
 function showVis(name){const v=VIS[name];if(!v)return;clearTimeout(visT);VISEL.hidden=false;VISEL.classList.remove('in');void VISEL.offsetWidth;VISEL.innerHTML=`<h4>${v[0]}</h4><svg viewBox="0 0 220 140" role="img" aria-label="${v[0]}">${VDEF}${v[2]}</svg><p>${v[1]}</p>`;VISEL.classList.add('in');VISOPEN=true;if(!GEST||GEST.g!=='point')doGesture('point',3500);visT=setTimeout(hideVis,16000)}
 function hideVis(){clearTimeout(visT);VISEL.classList.remove('in');VISOPEN=false;setTimeout(()=>{if(!VISOPEN)VISEL.hidden=true},400)}
 VISEL.onclick=ev=>{ev.stopPropagation();hideVis()};
-/* 3D advisor: realistic proportions, facial expressions and body gestures */
+/* AI moon: a real-looking moon (craters, dark maria) that stays in place while its surface slowly turns; it glows when the AI speaks */
 let MOOD='neutral',moodT=0,GEST=null,VISOPEN=false;
-/* face targets: cu corner up, ca corner asym, mw mouth width, op mouth open, bi brow inner raise, by brows up, ba brow asym, sq squint, sa squint asym, lu look up */
-const MOODS={neutral:{cu:.08},smile:{cu:.65,sq:.18,by:.1},laugh:{cu:1,mw:1.12,sq:.6,op:.4,by:.25},smirk:{cu:.3,ca:.75,ba:.7,sa:.35},surprised:{by:1,sq:-.4,op:.45,mw:.9},concerned:{cu:-.35,bi:.95,by:.15},serious:{cu:-.12,bi:-.3,sq:.15},annoyed:{cu:-.5,bi:-1,sq:.4,mw:.92},thinking:{cu:-.05,ba:.75,lu:1,mw:.86}};
+/* per mood: s = turning speed, d = dim */
+const MOODS={neutral:{s:1,d:0},smile:{s:1.15,d:-.08},laugh:{s:1.8,d:-.15},smirk:{s:1.2,d:0},surprised:{s:1.6,d:-.12},concerned:{s:.6,d:.4},serious:{s:.75,d:.28},annoyed:{s:1.3,d:.22},thinking:{s:.45,d:.1}};
 const GDUR={nod:1600,shrug:1900,laugh:2300,listen_close:3600,point:4000,finger:2300,think:3200,cross_arms:4200,explain:3000,wave:2300};
 function setMood(m){if(MOODS[m]){MOOD=m;moodT=performance.now()}}
 function doGesture(g,d){if(!GDUR[g])return;const now=performance.now();if(GEST&&GEST.g===g&&now-GEST.t<GEST.d)return;GEST={g,t:now,d:d||GDUR[g]}}
-function initAvatar(){if(AV){AV.start();return}const stg=document.getElementById('stage');if(!window.THREE)return;
-try{const T=THREE,RN=new T.WebGLRenderer({antialias:true,alpha:true});RN.setPixelRatio(Math.min(window.devicePixelRatio||1,2));if(T.SRGBColorSpace)RN.outputColorSpace=T.SRGBColorSpace;RN.toneMapping=T.ACESFilmicToneMapping;RN.toneMappingExposure=1.08;stg.prepend(RN.domElement);
-const SC=new T.Scene(),CM=new T.PerspectiveCamera(24,1,.05,50);
-SC.add(new T.HemisphereLight(0xeef3ff,0x3d3127,1.05));const L=(c,i,x,y,z)=>{const l=new T.DirectionalLight(c,i);l.position.set(x,y,z);SC.add(l)};L(0xfff0e4,2.3,1.3,2.6,2.8);L(0xdfe8ff,.65,-2.2,1.6,2.2);L(0x8fd8ff,1.7,-1.8,2.3,-2.2);L(0xffd6b0,.9,2.1,1.9,-2);
-const M=(c,r,m)=>new T.MeshStandardMaterial({color:c,roughness:r==null?.7:r,metalness:m||0});
-const suit=M(0x1c2740,.78),lap=M(0x26335a,.62),shirt=M(0xf3f4f6,.55),tie=M(0x7c1b29,.4),skin=M(0xd5a07f,.5),skinD=M(0xc28c6c,.55),hair=M(0x221c19,.8),gray=M(0x8e8882,.85),white=M(0xf7f7f5,.25),iris=M(0x3a2316,.3),pupil=M(0x080808,.2),lip=M(0xb5715f,.45),mouthIn=M(0x2a0c0c,.9),teeth=M(0xeeeae2,.4),metal=M(0x2a2a2e,.25,.85),pants=M(0x161f35,.85),shoe=M(0x121010,.35);
-const mk=(g,m,p,par,s,r)=>{const o=new T.Mesh(g,m);if(p)o.position.set(p[0],p[1],p[2]);if(s)o.scale.set(s[0],s[1],s[2]);if(r)o.rotation.set(r[0],r[1],r[2]);par.add(o);return o};
-const lathe=(pts,seg,a,b)=>new T.LatheGeometry(pts.map(p=>new T.Vector2(p[0],p[1])),seg||40,a||0,b||Math.PI*2);
-const rAt=(pts,y)=>{for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k];if(y>=a[1]&&y<=b[1])return a[0]+(b[0]-a[0])*(y-a[1])/((b[1]-a[1])||1)}return 0};
-const man=new T.Group();SC.add(man);
-[-1,1].forEach(sx=>{mk(lathe([[0,0],[.058,0],[.062,.12],[.064,.4],[.07,.62],[.078,.84],[.08,.9],[0,.9]],24),pants,[sx*.095,.07,0],man);mk(new T.BoxGeometry(.095,.065,.24),shoe,[sx*.095,.035,.045],man);mk(new T.SphereGeometry(.048,16,10),shoe,[sx*.095,.04,.15],man,[1,.7,1])});
-mk(lathe([[0,0],[.15,0],[.158,.07],[.152,.11],[0,.11]],32),pants,[0,.9,0],man,[1.25,1,.8]);
-const body=new T.Group();body.position.y=1.0;man.add(body);
-const TP=[[0,0],[.15,0],[.153,.1],[.158,.22],[.172,.36],[.183,.46],[.178,.52],[.15,.56],[.09,.585],[0,.59]],SZ=.68,zT=y=>rAt(TP,y)*SZ;
-mk(lathe(TP,44),suit,[0,0,0],body,[1.14,1,SZ]);
-const shoulders=[-1,1].map(sx=>mk(new T.SphereGeometry(.056,20,14),suit,[sx*.175,.5,0],body,[1.1,.75,.95]));
-const vs=new T.Shape();vs.moveTo(-.055,0);vs.lineTo(.055,0);vs.lineTo(0,-.2);vs.lineTo(-.055,0);mk(new T.ShapeGeometry(vs),shirt,[0,.53,zT(.45)+.006],body);
-[-1,1].forEach(sx=>mk(new T.BoxGeometry(.028,.25,.006),lap,[sx*.04,.42,zT(.42)+.008],body,null,[0,0,sx*.32]));
-mk(new T.BoxGeometry(.026,.024,.012),tie,[0,.515,zT(.5)+.012],body);
-const tg=new T.Shape();tg.moveTo(-.012,0);tg.lineTo(.012,0);tg.lineTo(.022,-.17);tg.lineTo(0,-.2);tg.lineTo(-.022,-.17);tg.lineTo(-.012,0);mk(new T.ShapeGeometry(tg),tie,[0,.505,zT(.42)+.011],body);
-[.27,.18].forEach(y=>mk(new T.SphereGeometry(.008,10,8),pupil,[0,y,zT(y)+.004],body));
-mk(new T.CylinderGeometry(.052,.058,.12,24),skin,[0,.63,.005],body);
-mk(new T.CylinderGeometry(.061,.064,.05,28,1,true),shirt,[0,.592,0],body);
-/* head */
-const head=new T.Group();head.position.set(0,.765,.012);head.scale.setScalar(1.12);body.add(head);
-const HP=[[0,-.118],[.026,-.115],[.047,-.104],[.062,-.082],[.073,-.05],[.08,-.015],[.084,.02],[.085,.05],[.081,.08],[.071,.105],[.052,.121],[.027,.129],[0,.131]],HX=.98,HZ=1.06;
-const zH=(x,y)=>{const r=rAt(HP,y),q=r*r-(x/HX)*(x/HX);return q>0?HZ*Math.sqrt(q):0};
-mk(lathe(HP,56),skin,[0,0,0],head,[HX,1,HZ]);
-const hairPts=y0=>{const p=HP.filter(q=>q[1]>=y0).map(q=>[q[0]*1.075+.002,q[1]+.004]);p.unshift([rAt(HP,y0)*1.075+.002,y0]);return p};
-mk(lathe(hairPts(.088),48),hair,[0,0,-.002],head,[HX,1,HZ]);
-mk(lathe(hairPts(-.012),36,Math.PI*.36,Math.PI*1.28),hair,[0,0,-.002],head,[HX,1,HZ]);
-[-1,1].forEach(sx=>{mk(new T.SphereGeometry(.032,14,10),gray,[sx*.081,.035,-.012],head,[.38,1.05,1.3]);mk(new T.SphereGeometry(.028,16,12),skin,[sx*.079,-.005,-.006],head,[.35,1,.7]);mk(new T.SphereGeometry(.012,10,8),skinD,[sx*.081,-.004,-.004],head,[.3,.7,.5])});
-/* cheeks rise with a smile */
-const cheeks=[-1,1].map(sx=>{const x=sx*.043,y=-.03;return mk(new T.SphereGeometry(.017,16,12),skin,[x,y,zH(x,y)-.014],head,[.95,.65,.45])});
-/* eyes with look direction and lids */
-const eyes=[-1,1].map(sx=>{const x=sx*.031,y=.016,z=zH(x,y),g=new T.Group();g.position.set(x,y,z-.007);head.add(g);mk(new T.SphereGeometry(.0125,20,14),white,[0,0,0],g);const pg=new T.Group();g.add(pg);mk(new T.SphereGeometry(.0068,18,12),iris,[0,0,.0098],pg,[1,1,.45]);mk(new T.SphereGeometry(.0034,12,8),pupil,[0,0,.0122],pg,[1,1,.4]);mk(new T.SphereGeometry(.0135,18,10,0,Math.PI*2,0,1.1),skinD,[0,.001,.0005],g,[1.02,.75,1.02]);return{g,pg,sx}});
-const brows=[-1,1].map(sx=>{const x=sx*.032,y=.039;return{m:mk(new T.BoxGeometry(.032,.0055,.006),hair,[x,y,zH(x,y)+.002],head),sx}});
-mk(new T.BoxGeometry(.011,.038,.014),skin,[0,-.006,zH(0,-.006)+.002],head,null,[-.18,0,0]);
-mk(new T.SphereGeometry(.0105,16,12),skin,[0,-.027,zH(0,-.027)+.011],head,[1.25,.9,1]);
-[-1,1].forEach(sx=>mk(new T.SphereGeometry(.0065,10,8),skinD,[sx*.0105,-.03,zH(.01,-.03)+.004],head,[1,.7,1]));
-const rg=new T.TorusGeometry(.019,.0019,8,32);[-1,1].forEach(sx=>{const x=sx*.031,z=zH(x,.016)+.012;mk(rg,metal,[x,.016,z],head,[1.25,.88,1]);mk(new T.BoxGeometry(.0025,.0025,.09),metal,[sx*.062,.021,z-.045],head)});mk(new T.BoxGeometry(.018,.0025,.0025),metal,[0,.02,zH(0,.02)+.012],head);
-/* mouth: four lip halves that curve into smiles and frowns */
-const my=-.06,mouth=new T.Group();mouth.position.set(0,my,zH(0,my)-.002);head.add(mouth);
-const lipG=new T.CapsuleGeometry(.0032,.012,4,10);
-const lips=[];[-1,1].forEach(sx=>{lips.push({m:mk(lipG,lip,[0,0,.001],mouth,[1,1,.55]),sx,up:true});lips.push({m:mk(lipG,lip,[0,0,.001],mouth,[1.15,1,.6]),sx,up:false})});
-const inner=mk(new T.SphereGeometry(.014,20,12),mouthIn,[0,0,-.003],mouth,[1.05,.08,.35]);const tth=mk(new T.BoxGeometry(.018,.004,.003),teeth,[0,.0012,.001],mouth);
-/* arms: shoulder -> elbow -> hand */
-const arms=[-1,1].map(sx=>{const sh=new T.Group();sh.position.set(sx*.19,.49,0);body.add(sh);mk(new T.CapsuleGeometry(.046,.22,6,16),suit,[0,-.14,0],sh);const el=new T.Group();el.rotation.order='YXZ';el.position.set(0,-.29,0);sh.add(el);mk(new T.CapsuleGeometry(.041,.2,6,16),suit,[0,-.12,0],el);mk(new T.CylinderGeometry(.034,.034,.03,16),shirt,[0,-.245,0],el);const hd=new T.Group();hd.position.set(0,-.29,.005);el.add(hd);mk(new T.SphereGeometry(.036,18,14),skin,[0,0,0],hd,[.8,1.15,.5]);mk(new T.CapsuleGeometry(.009,.03,4,8),skin,[sx*-.02,.005,.014],hd,null,[0,0,sx*.5]);const fg=mk(new T.CapsuleGeometry(.008,.04,4,8),skin,[0,-.05,.004],hd);fg.visible=false;return{sh,el,hd,fg,sx}});
-let run=false,raf3=0,mo=0;const t0=performance.now(),seed=Math.random()*9;
-const F={cu:0,ca:0,mw:1,op:0,bi:0,by:0,ba:0,sq:0,sa:0,lu:0};
-const P={lean:0,turn:0,tilt:0,pitch:0,shrug:0,px:0};
-function size(){const w=stg.clientWidth,h=stg.clientHeight;if(!w||!h)return;RN.setSize(w,h,false);const asp=w/h,tn=Math.tan(CM.fov*Math.PI/360),dist=Math.max(.5/tn,.36/(tn*asp));CM.aspect=asp;CM.position.set(0,1.5,dist);CM.lookAt(0,1.46,0);CM.updateProjectionMatrix()}
-try{new ResizeObserver(size).observe(stg)}catch(x){addEventListener('resize',size)}
-const lp=(a,b,k)=>a+(b-a)*k;
-const setArm=(A,p,k)=>{A.sh.rotation.x=lp(A.sh.rotation.x,p[0],k);A.sh.rotation.y=lp(A.sh.rotation.y,p[1],k);A.sh.rotation.z=lp(A.sh.rotation.z,p[2],k);A.el.rotation.x=lp(A.el.rotation.x,p[3],k);A.el.rotation.y=lp(A.el.rotation.y,p[4],k);A.el.rotation.z=lp(A.el.rotation.z,p[5],k)};
-/* body poses: [shoulder x,y,z, elbow x,y,z] for screen-left arm (L) and screen-right arm (R) */
-function pose(g,t,talking,lv){const s=Math.sin,I={L:[0,0,-.07,-.12,0,0],R:[0,0,.07,-.12,0,0],lean:0,turn:0,tilt:0,pitch:0,shrug:0,px:0,finger:false};
-const ex={L:[-.15+s(t*1.3+2)*.05,0,-.12,-.6+s(t*1.7)*.12,0,0],R:[-.34+s(t*1.9)*.08,0,.17,-1.0+s(t*2.3)*.18,0,0]};
-switch(g){
-case 'explain':return{...I,...ex};
-case 'point':return{...I,L:[-1.25,0,-.5,-.12,0,0],R:talking?ex.R:I.R,turn:-.18,px:.17};
-case 'finger':return{...I,L:talking?ex.L:I.L,R:[-.75,0,.18,-1.75+s(t*6)*.08,0,0],finger:true};
-case 'shrug':return{...I,L:[-.2,0,-.4,-1.3,-.6,0],R:[-.2,0,.4,-1.3,.6,0],shrug:.035,tilt:.09};
-case 'nod':return{...I,L:talking?ex.L:I.L,R:talking?ex.R:I.R,pitch:.1*Math.max(0,s(t*9))};
-case 'laugh':return{...I,L:[-.2,0,-.18,-.75,0,0],R:[-.2,0,.18,-.75,0,0],pitch:-.1+s(t*15)*.03,shrug:.012*Math.abs(s(t*15))};
-case 'think':return{...I,R:[-1.4,0,-.8,-2.5,0,0],L:[-.3,0,-.05,-1.6,1.2,0],tilt:-.07};
-case 'cross_arms':return{...I,L:[-.3,0,-.05,-1.6,1.2,0],R:[-.3,0,.05,-1.55,-1.2,0]};
-case 'listen_close':return{...I,R:[0,-1.4,1.3,0,0,2.9],L:talking?ex.L:I.L,lean:.11,turn:-.6,tilt:-.16};
-case 'wave':return{...I,R:[0,0,2.55,-.15,0,s(t*9)*.38]};
-default:return talking?{...I,...ex}:I}}
-function loop(now){if(!run)return;raf3=requestAnimationFrame(loop);const t=(now-t0)/1000,lv=outLevel(),talking=lv>.012,listening=live&&!talking&&micOn&&micLv>.03,idle=CV.classList.contains('idle');
+const MOON_FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 uC;uniform float uR,uLv,uMic,uDim;uniform mat3 uRot,uInv;
+float h3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+vec3 hv(vec3 p){return fract(sin(vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6))))*43758.5453);}
+float n3(vec3 p){vec3 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);
+return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),u.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),u.x),u.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),u.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),u.x),u.y),u.z);}
+float fb(vec3 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n3(p);p=p*2.03+vec3(1.7,9.2,3.1);a*=.5;}return v;}
+float crat(vec3 q,float dens){vec3 c=floor(q),f=q-c,o=step(.5,f)*2.-1.;float h=0.;
+for(int i=0;i<8;i++){float fi=float(i);vec3 k=vec3(mod(fi,2.),mod(floor(fi/2.),2.),floor(fi/4.));vec3 cc=c+k*o;vec3 r=hv(cc);
+if(r.y>dens)continue;vec3 ctr=cc+.2+.6*hv(cc+3.1);float R=.16+.3*r.x;float d=length(q-ctr)/R;
+if(d<1.8)h+=(d<1.?(d*d-1.)*.85:0.)+.4*exp(-(d-1.)*(d-1.)/.05);}return h;}
+float H(vec3 p){return crat(p*3.2,.55)*.9+crat(p*7.5+11.,.6)*.45+crat(p*17.+5.,.7)*.2;}
+void main(){
+vec2 d=(gl_FragCoord.xy-uC)/uR;float rr=length(d),aa=1.6/uR,body=1.-smoothstep(1.-aa,1.+aa,rr);
+vec3 col=vec3(0.);
+if(rr<1.02){
+vec3 v=vec3(d,sqrt(max(0.,1.-dot(d,d))));vec3 p=uRot*v;
+float h0=H(p);vec3 t1=normalize(cross(p,vec3(.001,1.,0.)));vec3 t2=cross(p,t1);float e=.004;
+float g1=(H(normalize(p+e*t1))-h0)/e,g2=(H(normalize(p+e*t2))-h0)/e;
+vec3 n=normalize(p-.011*(g1*t1+g2*t2));vec3 nv=uInv*n;
+float m=fb(p*1.5+2.);float mar=smoothstep(.47,.6,m);
+vec3 alb=mix(vec3(.6,.585,.56),vec3(.3,.29,.28),mar*.85);
+alb*=.82+.3*fb(p*13.);alb*=1.+.1*clamp(h0,0.,1.);alb*=.9;
+float dif=max(dot(nv,normalize(vec3(-.45,.35,.82))),0.);
+col=alb*(.1+1.05*dif)*vec3(1.,.985,.96);
+col*=(1.+uLv*.22)*(1.-uDim*.25);
+col+=vec3(.85,.88,.95)*pow(1.-v.z,3.)*.12*(1.+uLv);}
+float halo=exp(-max(rr-1.,0.)*(7.-uLv*3.-uMic*2.))*(.16+uLv*.42+uMic*.25)*(1.-body);
+gl_FragColor=vec4(col*body+vec3(.86,.9,1.)*halo*.85,clamp(body+halo*.85,0.,1.));}`;
+function orbFallback(stg){if(!stg.querySelector('.orbf')){const f=document.createElement('div');f.className='orbf';stg.prepend(f)}AV={start(){},stop(){}}}
+function initAvatar(){if(AV){AV.start();return}const stg=document.getElementById('stage');
+const cv=document.createElement('canvas');const gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
+if(!gl)return orbFallback(stg);
+try{const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s};
+const pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,MOON_FS));gl.linkProgram(pg);if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pg));gl.useProgram(pg);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const ap=gl.getAttribLocation(pg,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
+const U={};['uC','uR','uLv','uMic','uDim','uRot','uInv'].forEach(k=>U[k]=gl.getUniformLocation(pg,k));
+stg.prepend(cv);const dpr=Math.min(window.devicePixelRatio||1,1.5);let W=0,H=0,X=0,Y=0;
+function size(){const w=stg.clientWidth,h=stg.clientHeight;if(!w||!h)return;W=w;H=h;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);gl.viewport(0,0,cv.width,cv.height);if(!X){X=w/2;Y=h*.47}}
+window.addEventListener('resize',size);
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* rotation matrices (column-major): turn around a tilted axis; uInv is the reverse turn */
+const TL=.35,ct=Math.cos(TL),st=Math.sin(TL);
+function mats(a){const c=Math.cos(a),s=Math.sin(a);
+const R=[c,0,-s, s*st,ct,c*st, s*ct,-st,c*ct];/* rotY(a)*rotX(TL) */
+return [R,[R[0],R[3],R[6],R[1],R[4],R[7],R[2],R[5],R[8]]]}
+let run=false,raf=0,last=0,A=2.2,Lv=0,Mi=0,Sp=1,Dm=0;const lp=(a,b,k)=>a+(b-a)*k;
+function loop(now){if(!run)return;raf=requestAnimationFrame(loop);if(!W||cv.width!==Math.round(stg.clientWidth*dpr)||cv.height!==Math.round(stg.clientHeight*dpr))size();if(!W)return;
+const dt=Math.min(.05,(now-(last||now))/1000);last=now;const lv=outLevel(),talking=lv>.012,listening=live&&!talking&&micOn&&micLv>.03;
 if(GEST&&now-GEST.t>GEST.d)GEST=null;if(MOOD!=='neutral'&&now-moodT>9000&&!talking)MOOD='neutral';
-let g=GEST?GEST.g:(idle&&((t+2)%7)<2.2?'wave':talking?'explain':null);
-const p=pose(g,t,talking,lv);setArm(arms[0],p.L,.09);setArm(arms[1],p.R,.09);arms[1].fg.visible=!!p.finger;
-for(const k in P)P[k]=lp(P[k],p[k]||0,.08);
-man.rotation.x=P.lean;man.position.x=lp(man.position.x,VISOPEN?.2:0,.06);
-arms.forEach(A=>A.sh.position.y=.49+P.shrug);
-body.scale.y=1+Math.sin(t*1.5)*.006;
-head.rotation.y=P.turn+Math.sin(t*.45+seed)*.06+(talking?Math.sin(t*2.1)*.05:0);
-head.rotation.x=P.pitch+Math.sin(t*.6)*.025+(talking?Math.sin(t*3.2)*.03:0)+(listening?.05:0);
-head.rotation.z=P.tilt+(listening&&!g?.06:0);
-/* face */
-const tm=MOODS[(g==='laugh'?'laugh':g==='listen_close'?'smirk':g==='think'?'thinking':MOOD)]||{};for(const k in F)F[k]=lp(F[k],tm[k]!=null?tm[k]:(k==='mw'?1:0),.12);
-const bt=(t+seed)%4.3,blink=bt<.11?.1:1;
-eyes.forEach(E=>{const sq=F.sq+(E.sx>0?F.sa:0);E.g.scale.y=blink*(sq>=0?1-Math.min(.7,sq*.55):1+Math.min(.25,-sq*.3));E.pg.position.set(Math.sin(t*.37+seed)*.0016,F.lu*.0032,0)});
-brows.forEach(B=>{const asym=B.sx>0?F.ba:-F.ba*.25;B.m.position.y=.039+F.by*.0075+asym*.006+(talking?Math.min(.004,lv*.08):0)+(listening?.003:0);B.m.rotation.z=-B.sx*(.05+F.bi*.28)});
-cheeks.forEach(c=>{const u=Math.max(0,F.cu);c.visible=u>.3;c.position.y=-.03+u*.006;c.scale.z=.45+u*.25})
-const tgt=talking?Math.min(1,.12+lv*7):0;mo=lp(mo,Math.min(1,tgt+F.op),.45);
-mouth.scale.x=F.mw;const open=mo;
-lips.forEach(Lp=>{const c=F.cu*.0045+(Lp.sx>0?F.ca*.0035:-F.ca*.001),y0=Lp.up?.0032:-.0042-open*.012,th=Math.atan2(c,.015);Lp.m.position.set(Lp.sx*.0075,y0+c/2,.001);Lp.m.rotation.z=Math.PI/2+Lp.sx*th});
-inner.scale.y=.08+open*.85;inner.position.y=-open*.006;tth.visible=open>.15;
-RN.render(SC,CM)}
-AV={start(){size();if(!run){run=true;raf3=requestAnimationFrame(loop)}},stop(){run=false;cancelAnimationFrame(raf3)}};AV.start()}
-catch(x){console.warn('[your future] 3D',x)}}
+const g=GEST?GEST.g:null,m=MOODS[(g==='laugh'?'laugh':g==='think'?'thinking':MOOD)]||MOODS.neutral;
+Lv=lp(Lv,talking?Math.min(1,lv*9):0,talking?.3:.06);Mi=lp(Mi,listening?Math.min(1,micLv*6):0,.2);
+Sp=lp(Sp,m.s*(talking?1.7:1),.04);Dm=lp(Dm,m.d,.05);
+A+=dt*.07*Sp*(RM?.3:1);
+const r=Math.min(W,H)*(VISOPEN?.23:.3);
+X=lp(X,W/2+(VISOPEN?W*.17:0),.06);Y=lp(Y,H*(VISOPEN?.4:.47),.06);
+const M=mats(A);
+gl.uniform2f(U.uC,X*dpr,(H-Y)*dpr);gl.uniform1f(U.uR,r*dpr);gl.uniform1f(U.uLv,Lv);gl.uniform1f(U.uMic,Mi);gl.uniform1f(U.uDim,Dm);
+gl.uniformMatrix3fv(U.uRot,false,M[0]);gl.uniformMatrix3fv(U.uInv,false,M[1]);
+gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3)}
+AV={start(){size();if(!run){run=true;last=0;raf=requestAnimationFrame(loop)}},stop(){run=false;cancelAnimationFrame(raf)}};AV.start()}
+catch(x){console.warn('[your future] moon',x);cv.remove();orbFallback(stg)}}
 render();
 </script>
 </body>
