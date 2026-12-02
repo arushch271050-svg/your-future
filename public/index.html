@@ -219,6 +219,8 @@ textarea{border-radius:22px;padding:16px;background:linear-gradient(150deg,var(-
 .go::after{animation-delay:1.1s}
 @keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
 .gol{margin:12px 0 0;font-weight:600;font-size:15px;opacity:0;animation:wp .6s 1.8s forwards}
+.tov{display:block;margin:16px auto 0;background:none;border:0;color:var(--mu);font:inherit;font-size:14px;cursor:pointer;padding:6px 10px}
+.tapm{margin-top:2px;color:var(--mu)}
 .resume{margin-top:10px;background:none;border:0;color:var(--ac);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px}
 .disc{margin:10px 0 0;font-size:11.5px;color:var(--mu);line-height:1.5;max-width:420px}
 /* premium type + explainer visuals */
@@ -251,6 +253,7 @@ h1,h2,h3,h4,.topic .tw,.logo,.lg,.btn,.vn,.vt,.tag,.gol,.go,.vis h4,.sum b,.tile
 <button class="go" id="go" aria-label="แตะเพื่อเริ่มคุย">🎙️</button>
 <p class="gol">แตะเพื่อเริ่มคุย</p>
 <button class="resume" id="ct" hidden>คุยต่อจากที่ค้างไว้</button>
+<button class="resume tapm" id="tapm">หรือตอบแบบกดเลือกแทน</button>
 <p class="disc">เป็นภาพจำลองจากสิ่งที่คุณเล่า ไม่ใช่คำทำนายหรือคำแนะนำทางการเงินเฉพาะบุคคล · เสียงของคุณจะถูกส่งให้ AI ของ Google ประมวลผลระหว่างคุย ระบบนี้ไม่บันทึกเสียงไว้</p>
 </div>
 <p class="cap" id="cap" aria-live="polite"></p>
@@ -467,7 +470,7 @@ if(i>=Q.length){end();return}
 const q=Q[i],v=vis(),pos=v.indexOf(i)+1,tot=v.length,t=q[0];let body='';
 if(t==='n'){body=nform(i)}else if(t==='x'){body=`<textarea id="tx" placeholder="${q[3]}">${A[i]||''}</textarea>`}
 else body=`<div class="opts">${q[3].map((o,k)=>{const on=t==='m'?(A[i]||[]).includes(o):A[i]===o;return`<button class="opt ${t==='m'?'m':''} ${on?'sel':''}" data-k="${k}"><span class="dot"></span>${o}</button>`}).join('')}</div>`;
-card.innerHTML=`<div class="prog"><span style="width:${(pos-1)/tot*100}%"></span></div><div class="meta"><span>${q[1]}</span><span>ข้อ ${pos}/${tot}</span></div><h2>${q[2]}</h2>${body}<div class="row">${i>0?'<button class="btn g" id="bk">ย้อนกลับ</button>':''}${t==='x'||t==='n'?'<button class="btn g" id="sk">ข้ามไปก่อน</button>':''}<button class="btn" id="nx">${pos===tot?'เสร็จสิ้น':'ถัดไป'}</button></div>`;
+card.innerHTML=`<div class="prog"><span style="width:${(pos-1)/tot*100}%"></span></div><div class="meta"><span>${q[1]}</span><span>ข้อ ${pos}/${tot}</span></div><h2>${q[2]}</h2>${body}<div class="row">${i>0?'<button class="btn g" id="bk">ย้อนกลับ</button>':''}${t==='x'||t==='n'?'<button class="btn g" id="sk">ข้ามไปก่อน</button>':''}<button class="btn" id="nx">${pos===tot?'เสร็จสิ้น':'ถัดไป'}</button></div><button class="tov" id="tov">← กลับไปคุยด้วยเสียง</button>`;document.getElementById('tov').onclick=()=>{i=-1;save();render()};
 requestAnimationFrame(()=>{const p=card.querySelector('.prog span');if(p)p.style.width=pos/tot*100+'%'});
 const nx=document.getElementById('nx'),ok=()=>{const a=A[i];if(t==='n')return nok(i);return t==='x'?!!(a&&a.trim()):t==='m'?!!(a&&a.length):!!a};
 const sync=()=>{nx.disabled=!ok();save()};sync();
@@ -652,6 +655,7 @@ document.getElementById('hang').onclick=()=>{endCall();showLanding()};
 FIN.onclick=finishVoice;
 document.getElementById('stage').onclick=interrupt;
 document.getElementById('vrt').onclick=async()=>{VFX.hidden=true;reconnects=0;ensureAudio();if(!micStream){setV('ขออนุญาตใช้ไมค์…');try{await startMic()}catch(x){return voiceFail('ยังใช้ไมค์ไม่ได้ ลองเปิดสิทธิ์ไมค์ในตั้งค่าเบราว์เซอร์ หรือใช้แบบกดเลือกตอบแทน',x)}}if(live)return;openWS(KICK_RESUME)};
+document.getElementById('tapm').onclick=()=>{if(AV)AV.stop();const m=missing();go(m.length?m[0]:0,600)};
 document.getElementById('vfm').onclick=()=>{const m=missing();endCall();go(m.length?m[0]:Q.length,600)};
 setInterval(()=>{if(!inCall)return;const talk=aiTurn||aiSpeaking();MIC.classList.toggle('on',micOn&&micLv>.02&&!talk);MIC.style.setProperty('--lv',(1+Math.min(.3,micLv*3)).toFixed(3));
 if(!live||!VFX.hidden)return;if(talk)setV('กำลังพูด… แตะที่'+skyName()+'เพื่อพูดแทรก');else if(!micOn)setV('ปิดไมค์อยู่ แตะ 🔇 เพื่อเปิด');else setV(missing().length?'ฟังอยู่ครับ พูดได้เลย ค่อยๆ เล่าได้':'ครบแล้ว กดปุ่มด้านล่างเพื่อดูผล')},150);
