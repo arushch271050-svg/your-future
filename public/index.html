@@ -182,6 +182,7 @@ textarea{border-radius:22px;padding:16px;background:linear-gradient(150deg,var(-
 .stage canvas{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%}
 .stage .glow{display:none}
 .orbf{position:absolute;left:50%;top:47%;z-index:1;width:min(60%,60vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 30% 40%,#3d3c3a 0 7%,transparent 8%),radial-gradient(circle at 62% 30%,#4a4946 0 5%,transparent 6%),radial-gradient(circle at 55% 66%,#444340 0 10%,transparent 11%),radial-gradient(circle at 36% 30%,#cfccc6,#9a9792 45%,#5e5c58 80%,#2e2d2b);box-shadow:0 0 50px rgba(210,220,240,.35);animation:orbb 3.2s ease-in-out infinite}
+.orbf.sun{background:radial-gradient(circle at 50% 50%,#fff1d2,#ffc068 45%,#e0661c 85%,#8a2a0b);box-shadow:0 0 70px rgba(255,140,50,.55)}
 @keyframes orbb{50%{transform:translate(-50%,-50%) scale(1.04)}}
 .stage .glow{position:absolute;left:50%;bottom:2%;width:60%;height:14%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 45%,transparent),transparent);filter:blur(8px);pointer-events:none;z-index:0}
 /* topic motion card */
@@ -653,7 +654,7 @@ document.getElementById('stage').onclick=interrupt;
 document.getElementById('vrt').onclick=async()=>{VFX.hidden=true;reconnects=0;ensureAudio();if(!micStream){setV('ขออนุญาตใช้ไมค์…');try{await startMic()}catch(x){return voiceFail('ยังใช้ไมค์ไม่ได้ ลองเปิดสิทธิ์ไมค์ในตั้งค่าเบราว์เซอร์ หรือใช้แบบกดเลือกตอบแทน',x)}}if(live)return;openWS(KICK_RESUME)};
 document.getElementById('vfm').onclick=()=>{const m=missing();endCall();go(m.length?m[0]:Q.length,600)};
 setInterval(()=>{if(!inCall)return;const talk=aiTurn||aiSpeaking();MIC.classList.toggle('on',micOn&&micLv>.02&&!talk);MIC.style.setProperty('--lv',(1+Math.min(.3,micLv*3)).toFixed(3));
-if(!live||!VFX.hidden)return;if(talk)setV('กำลังพูด… แตะที่พระจันทร์เพื่อพูดแทรก');else if(!micOn)setV('ปิดไมค์อยู่ แตะ 🔇 เพื่อเปิด');else setV(missing().length?'ฟังอยู่ครับ พูดได้เลย ค่อยๆ เล่าได้':'ครบแล้ว กดปุ่มด้านล่างเพื่อดูผล')},150);
+if(!live||!VFX.hidden)return;if(talk)setV('กำลังพูด… แตะที่'+skyName()+'เพื่อพูดแทรก');else if(!micOn)setV('ปิดไมค์อยู่ แตะ 🔇 เพื่อเปิด');else setV(missing().length?'ฟังอยู่ครับ พูดได้เลย ค่อยๆ เล่าได้':'ครบแล้ว กดปุ่มด้านล่างเพื่อดูผล')},150);
 /* animated explainer visuals shown beside the advisor */
 const C1='#2fd9c3',C2='#5b8cff',CR='#ff6b78',CY='#ffd24d',CW='#ffffff';
 const tx=(x,y,s,t,c,a,extra)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c||CW}" text-anchor="${a||'middle'}" ${extra||''}>${t}</text>`;
@@ -678,79 +679,147 @@ let visT=0;const VISEL=document.getElementById('vis');
 function showVis(name){const v=VIS[name];if(!v)return;clearTimeout(visT);VISEL.hidden=false;VISEL.classList.remove('in');void VISEL.offsetWidth;VISEL.innerHTML=`<h4>${v[0]}</h4><svg viewBox="0 0 220 140" role="img" aria-label="${v[0]}">${VDEF}${v[2]}</svg><p>${v[1]}</p>`;VISEL.classList.add('in');VISOPEN=true;if(!GEST||GEST.g!=='point')doGesture('point',3500);visT=setTimeout(hideVis,16000)}
 function hideVis(){clearTimeout(visT);VISEL.classList.remove('in');VISOPEN=false;setTimeout(()=>{if(!VISOPEN)VISEL.hidden=true},400)}
 VISEL.onclick=ev=>{ev.stopPropagation();hideVis()};
-/* AI moon: a real-looking moon (craters, dark maria) that stays in place while its surface slowly turns; it glows when the AI speaks */
+/* AI sky body: the sun from 06:00 to 18:00, the moon from 18:00 to 06:00 (the visitor's own clock; ?sky=sun or ?sky=moon to preview).
+   It stays in place while its surface moves; it glows more when the AI speaks. */
 let MOOD='neutral',moodT=0,GEST=null,VISOPEN=false;
-/* per mood: s = turning speed, d = dim */
+/* per mood: s = surface speed, d = dim */
 const MOODS={neutral:{s:1,d:0},smile:{s:1.15,d:-.08},laugh:{s:1.8,d:-.15},smirk:{s:1.2,d:0},surprised:{s:1.6,d:-.12},concerned:{s:.6,d:.4},serious:{s:.75,d:.28},annoyed:{s:1.3,d:.22},thinking:{s:.45,d:.1}};
 const GDUR={nod:1600,shrug:1900,laugh:2300,listen_close:3600,point:4000,finger:2300,think:3200,cross_arms:4200,explain:3000,wave:2300};
 function setMood(m){if(MOODS[m]){MOOD=m;moodT=performance.now()}}
 function doGesture(g,d){if(!GDUR[g])return;const now=performance.now();if(GEST&&GEST.g===g&&now-GEST.t<GEST.d)return;GEST={g,t:now,d:d||GDUR[g]}}
-const MOON_FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+function skyNow(){const o=(new URLSearchParams(location.search).get('sky')||'').toLowerCase();if(o==='sun'||o==='moon')return o;const h=new Date().getHours();return h>=6&&h<18?'sun':'moon'}
+let SKY=skyNow();
+function skyName(){return SKY==='sun'?'พระอาทิตย์':'พระจันทร์'}
+const SKY_COMMON=`#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 uC;uniform float uR,uLv,uMic,uDim;uniform mat3 uRot,uInv;
+uniform vec2 uC;uniform float uR,uT,uLv,uMic,uDim;uniform mat3 uRot,uInv;
 float h3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
 vec3 hv(vec3 p){return fract(sin(vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6))))*43758.5453);}
 float n3(vec3 p){vec3 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);
 return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),u.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),u.x),u.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),u.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),u.x),u.y),u.z);}
 float fb(vec3 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n3(p);p=p*2.03+vec3(1.7,9.2,3.1);a*=.5;}return v;}
-float crat(vec3 q,float dens){vec3 c=floor(q),f=q-c,o=step(.5,f)*2.-1.;float h=0.;
+float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),u.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),u.x),u.y);}
+float fb2(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n2(p);p=p*2.02+vec2(3.1,1.7);a*=.5;}return v;}
+/* angle and azimuth of p around a point c on the sphere */
+vec2 polar(vec3 p,vec3 c){float ca=clamp(dot(p,c),-1.,1.);vec3 t1=normalize(cross(c,vec3(0.,1.,.001)));vec3 t2=cross(c,t1);vec3 dv=p-c*ca;return vec2(acos(ca),atan(dot(dv,t2),dot(dv,t1)));}
+`;
+const MOON_FS=SKY_COMMON+`
+/* craters: bowl, raised rim, optional central peak and terraces */
+float crat(vec3 q,float dens,float peak){vec3 c=floor(q),f=q-c,o=step(.5,f)*2.-1.;float h=0.;
 for(int i=0;i<8;i++){float fi=float(i);vec3 k=vec3(mod(fi,2.),mod(floor(fi/2.),2.),floor(fi/4.));vec3 cc=c+k*o;vec3 r=hv(cc);
-if(r.y>dens)continue;vec3 ctr=cc+.2+.6*hv(cc+3.1);float R=.16+.3*r.x;float d=length(q-ctr)/R;
-if(d<1.8)h+=(d<1.?(d*d-1.)*.85:0.)+.4*exp(-(d-1.)*(d-1.)/.05);}return h;}
-float H(vec3 p){return crat(p*3.2,.55)*.9+crat(p*7.5+11.,.6)*.45+crat(p*17.+5.,.7)*.2;}
+if(r.y>dens)continue;vec3 ctr=cc+.2+.6*hv(cc+3.1);float R=.14+.32*r.x;float d=length(q-ctr)/R;
+if(d<1.9){float b=d<1.?(d*d-1.)*.85:0.;b+=.42*exp(-(d-1.)*(d-1.)/.045);
+b+=d<1.?peak*r.x*.55*exp(-d*d/.025)+peak*.05*sin(d*22.)*smoothstep(.45,.95,d):0.;
+b+=d>1.?.08*exp(-(d-1.)*2.5)*(n3(q*9.)-.3):0.;h+=b;}}return h;}
+float H(vec3 p){return crat(p*2.3,.42,1.)+crat(p*5.,.55,.6)*.5+crat(p*11.+11.,.65,0.)*.24+crat(p*25.+5.,.78,0.)*.1+(n3(p*55.)-.5)*.025;}
+float rays(vec3 p,vec3 c,float sd){vec2 pa=polar(p,c);float s=smoothstep(.5,.85,n2(vec2(pa.y*6.,sd)))*smoothstep(.45,.8,n2(vec2(pa.y*17.,sd+4.)));
+return s*exp(-pa.x*2.2)*smoothstep(.03,.07,pa.x)+.5*exp(-pa.x*pa.x*260.);}
 void main(){
-vec2 d=(gl_FragCoord.xy-uC)/uR;float rr=length(d),aa=1.6/uR,body=1.-smoothstep(1.-aa,1.+aa,rr);
+vec2 d=(gl_FragCoord.xy-uC)/uR;float rr=length(d),aa=1.4/uR,body=1.-smoothstep(1.-aa,1.+aa,rr);
 vec3 col=vec3(0.);
 if(rr<1.02){
 vec3 v=vec3(d,sqrt(max(0.,1.-dot(d,d))));vec3 p=uRot*v;
-float h0=H(p);vec3 t1=normalize(cross(p,vec3(.001,1.,0.)));vec3 t2=cross(p,t1);float e=.004;
+float h0=H(p);vec3 t1=normalize(cross(p,vec3(.001,1.,0.)));vec3 t2=cross(p,t1);float e=.003;
 float g1=(H(normalize(p+e*t1))-h0)/e,g2=(H(normalize(p+e*t2))-h0)/e;
-vec3 n=normalize(p-.011*(g1*t1+g2*t2));vec3 nv=uInv*n;
-float m=fb(p*1.5+2.);float mar=smoothstep(.47,.6,m);
-vec3 alb=mix(vec3(.5,.48,.45),vec3(.2,.195,.19),mar*.85);
-alb*=.84+.26*fb(p*13.);alb*=1.+.08*clamp(h0,0.,1.);alb*=.85;
-float dif=pow(clamp((dot(nv,normalize(vec3(-.72,.38,.5)))+.06)/1.06,0.,1.),1.15);
-col=alb*(.92*dif)*vec3(1.,.965,.91)+alb*vec3(.055,.06,.075)*(1.-dif);
+vec3 n=normalize(p-.013*(g1*t1+g2*t2));vec3 nv=uInv*n;
+/* maria: domain-warped, ragged shores */
+vec3 w=vec3(fb(p*2.),fb(p*2.+3.3),fb(p*2.+7.7));float m=fb(p*1.25+.7*w);float mar=smoothstep(.49,.6,m);
+vec3 hi=vec3(.57,.56,.54),ma=vec3(.22,.22,.23);
+vec3 alb=mix(hi,ma,mar*.8);
+alb*=mix(vec3(1.),vec3(1.03,.99,.95),fb(p*5.+1.));
+alb*=.86+.22*fb(p*14.)+.06*(n3(p*90.)-.5);
+alb*=1.+.09*clamp(h0,0.,1.);
+alb+=vec3(.62,.6,.57)*(rays(p,normalize(vec3(-.22,-.6,.77)),1.3)*.32+rays(p,normalize(vec3(.6,.33,.73)),7.1)*.22+rays(p,normalize(vec3(-.7,.4,-.6)),3.7)*.26+rays(p,normalize(vec3(.3,-.2,-.93)),11.)*.24)*(1.-mar*.4);
+alb*=.86;
+vec3 L=normalize(vec3(-.72,.38,.5));float mu0=dot(nv,L),mu=max(nv.z,.05);
+float lam=max(mu0,0.),ls=mu0>0.?2.*mu0/(mu0+mu):0.;
+float dif=pow(clamp((mix(lam,ls*.5,.35)+.04)/1.04,0.,1.),1.1);
+col=alb*(1.02*dif)*vec3(1.,.975,.94)+alb*vec3(.065,.072,.09)*(1.-smoothstep(0.,.25,dif));
 col*=(1.+uLv*.15)*(1.-uDim*.22);
-col+=vec3(.9,.85,.76)*pow(1.-v.z,3.)*.045*dif*(1.+uLv);}
+col+=vec3(.9,.85,.76)*pow(1.-v.z,3.)*.04*dif*(1.+uLv);}
 float halo=exp(-max(rr-1.,0.)*(9.-uLv*3.5-uMic*2.5))*(.07+uLv*.3+uMic*.18)*(1.-body);
 gl_FragColor=vec4(col*body+vec3(.93,.88,.78)*halo*.85,clamp(body+halo*.85,0.,1.));}`;
-function orbFallback(stg){if(!stg.querySelector('.orbf')){const f=document.createElement('div');f.className='orbf';stg.prepend(f)}AV={start(){},stop(){}}}
+const SUN_FS=SKY_COMMON+`
+/* convection granules: bright domes with dark lanes, slowly boiling */
+float gran(vec3 q,float t){vec3 c=floor(q),f=q-c;float d1=8.,d2=8.;
+for(int z=-1;z<=1;z++)for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec3 o=vec3(float(x),float(y),float(z));vec3 r=hv(c+o);vec3 pt=o+.5+.38*sin(t*.45+6.2831*r);vec3 dd=f-pt;float dq=dot(dd,dd);
+if(dq<d1){d2=d1;d1=dq;}else if(dq<d2)d2=dq;}
+return smoothstep(0.,.32,sqrt(d2)-sqrt(d1))*(1.-.32*sqrt(d1));}
+float spot(vec3 p,vec3 c,float s,float sd){vec2 pa=polar(p,c);float r=pa.x/(s*(1.+.28*(n2(vec2(pa.y*2.,sd))-.5)));
+if(r>1.25)return 1.;float fil=.5+.28*n2(vec2(pa.y*46.,r*3.+sd));
+float pen=mix(fil,1.,smoothstep(.85,1.2,r));float um=mix(.1+.04*n2(vec2(pa.y*9.,sd)),pen,smoothstep(.36,.5,r));return um;}
+void main(){
+vec2 d=(gl_FragCoord.xy-uC)/uR;float rr=length(d),aa=1.4/uR,body=1.-smoothstep(1.-aa,1.+aa,rr);float a=atan(d.y,d.x),hgt=max(rr-1.,0.);
+vec3 col=vec3(0.);
+if(rr<1.01){
+vec3 v=vec3(d,sqrt(max(0.,1.-dot(d,d))));vec3 p=uRot*v;float mu=v.z;
+float g=gran(p*17.,uT)*.7+gran(p*38.+9.,uT*1.3)*.3;
+float sg=fb(p*3.5+uT*.01);
+float sp=spot(p,normalize(vec3(.35,.22,.91)),.1,1.)*spot(p,normalize(vec3(.5,.14,.85)),.05,5.)*spot(p,normalize(vec3(.42,.3,.86)),.03,21.)*spot(p,normalize(vec3(-.42,-.25,.87)),.055,9.)*spot(p,normalize(vec3(-.3,.3,-.9)),.08,13.)*spot(p,normalize(vec3(.8,-.2,-.55)),.05,17.);
+vec3 core=vec3(1.,.95,.8),mid=vec3(1.,.7,.28),limb=vec3(.85,.28,.04);
+vec3 base=mix(limb,mid,smoothstep(0.,.55,mu));base=mix(base,core,smoothstep(.45,1.,mu)*.85);
+float I=1.-.6*(1.-mu)-.14*(1.-mu)*(1.-mu);
+col=base*(.25+.75*I)*(.93+.1*g)*(.94+.1*sg);
+col*=mix(vec3(.55,.22,.08),vec3(1.),sp)*sp+(1.-sp)*vec3(.06,.02,.01);
+col+=vec3(1.,.86,.62)*smoothstep(.56,.74,fb(p*10.+2.))*pow(1.-mu,1.6)*.32;
+col*=.95*(1.+uLv*.12)*(1.-uDim*.2);col+=vec3(1.,.8,.45)*(.12+.1*pow(mu,3.))+vec3(1.,.45,.1)*pow(1.-mu,4.)*.35;}
+/* fire: turbulent flame tongues licking out of the whole rim (seamless around the circle) */
+vec2 cs=vec2(cos(a),sin(a));float ft=uT*(.55+uLv*.6);
+float wq=fb(vec3(cs*2.2,hgt*2.2-ft*.6));
+float fl=fb(vec3(cs*4.+wq*1.4,hgt*4.5-ft*1.3))*.6+fb(vec3(cs*10.+3.+wq,hgt*10.-ft*2.2))*.4;
+float reach=.5+.3*fb(vec3(cs*1.6+7.,ft*.15))+uLv*.22+uMic*.08;
+float fire=clamp((fl-.2)*2.3-hgt/reach,0.,1.)*(1.-body);fire=pow(fire,1.3);
+vec3 fc=mix(vec3(.55,.06,.01),vec3(1.,.38,.06),smoothstep(0.,.35,fire));fc=mix(fc,vec3(1.,.82,.45),smoothstep(.35,.8,fire));fc=mix(fc,vec3(1.,.97,.86),smoothstep(.8,1.,fire));
+/* chromosphere rim + prominences */
+float chrom=exp(-hgt*80.)*(.75+.5*n2(vec2(a*70.,uT*.5)))*(1.-body);
+float win=smoothstep(.55,.95,sin(a*3.+1.1))+smoothstep(.75,.98,sin(a*5.-2.));
+float pm=fb(vec3(cs*6.+.3*sin(uT*.1),hgt*11.-uT*.06));float prom=smoothstep(.56,.78,pm)*exp(-hgt*10.)*win*(1.-body);
+/* light: hot inner bloom + wide soft glow + faint long rays */
+float bloom=exp(-hgt*6.)*(.8+uLv*.4);
+float wide=exp(-hgt*1.7)*(.5+uLv*.35+uMic*.15);
+float ray=pow(fb(vec3(cs*6.,uT*.05)),2.5)*exp(-hgt*1.4)*.9;
+float lit=(bloom+wide+ray)*(1.-body);
+vec3 glow=vec3(1.,.42,.18)*chrom*.9+vec3(1.,.34,.2)*prom+fc*fire*1.4+vec3(1.,.6,.24)*lit;
+gl_FragColor=vec4(col*body+glow,clamp(body+chrom*.8+prom*.85+fire*.95+lit*.7,0.,1.));}`;
+function orbFallback(stg){let f=stg.querySelector('.orbf');if(!f){f=document.createElement('div');f.className='orbf';stg.prepend(f)}f.classList.toggle('sun',SKY==='sun');AV={start(){},stop(){}}}
 function initAvatar(){if(AV){AV.start();return}const stg=document.getElementById('stage');
 const cv=document.createElement('canvas');const gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
 if(!gl)return orbFallback(stg);
 try{const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s};
-const pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,MOON_FS));gl.linkProgram(pg);if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pg));gl.useProgram(pg);
-gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const ap=gl.getAttribLocation(pg,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
-const U={};['uC','uR','uLv','uMic','uDim','uRot','uInv'].forEach(k=>U[k]=gl.getUniformLocation(pg,k));
-stg.prepend(cv);const dpr=Math.min(window.devicePixelRatio||1,1.5);let W=0,H=0,X=0,Y=0;
+const vs=sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}');
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const PG={};let U=null;
+function use(kind){if(!PG[kind]){const pg=gl.createProgram();gl.attachShader(pg,vs);gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,kind==='sun'?SUN_FS:MOON_FS));gl.bindAttribLocation(pg,0,'p');gl.linkProgram(pg);if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pg));
+const u={};['uC','uR','uT','uLv','uMic','uDim','uRot','uInv'].forEach(k=>u[k]=gl.getUniformLocation(pg,k));PG[kind]={pg,u}}
+gl.useProgram(PG[kind].pg);U=PG[kind].u;gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0)}
+use(SKY);stg.prepend(cv);const dpr=Math.min(window.devicePixelRatio||1,1.5);let W=0,H=0,X=0,Y=0;
 function size(){const w=stg.clientWidth,h=stg.clientHeight;if(!w||!h)return;W=w;H=h;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);gl.viewport(0,0,cv.width,cv.height);if(!X){X=w/2;Y=h*.47}}
 window.addEventListener('resize',size);
+setInterval(()=>{const k=skyNow();if(k!==SKY){SKY=k;try{use(k)}catch(x){console.warn('[your future] sky',x)}}},30000);
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* rotation matrices (column-major): turn around a tilted axis; uInv is the reverse turn */
 const TL=.35,ct=Math.cos(TL),st=Math.sin(TL);
-function mats(a){const c=Math.cos(a),s=Math.sin(a);
-const R=[c,0,-s, s*st,ct,c*st, s*ct,-st,c*ct];/* rotY(a)*rotX(TL) */
-return [R,[R[0],R[3],R[6],R[1],R[4],R[7],R[2],R[5],R[8]]]}
-let run=false,raf=0,last=0,A=2.2,Lv=0,Mi=0,Sp=1,Dm=0;const lp=(a,b,k)=>a+(b-a)*k;
+function mats(a){const c=Math.cos(a),s=Math.sin(a);const R=[c,0,-s, s*st,ct,c*st, s*ct,-st,c*ct];return [R,[R[0],R[3],R[6],R[1],R[4],R[7],R[2],R[5],R[8]]]}
+let run=false,raf=0,last=0,A=2.2,T=0,Lv=0,Mi=0,Sp=1,Dm=0;const lp=(a,b,k)=>a+(b-a)*k;
 function loop(now){if(!run)return;raf=requestAnimationFrame(loop);if(!W||cv.width!==Math.round(stg.clientWidth*dpr)||cv.height!==Math.round(stg.clientHeight*dpr))size();if(!W)return;
 const dt=Math.min(.05,(now-(last||now))/1000);last=now;const lv=outLevel(),talking=lv>.012,listening=live&&!talking&&micOn&&micLv>.03;
 if(GEST&&now-GEST.t>GEST.d)GEST=null;if(MOOD!=='neutral'&&now-moodT>9000&&!talking)MOOD='neutral';
 const g=GEST?GEST.g:null,m=MOODS[(g==='laugh'?'laugh':g==='think'?'thinking':MOOD)]||MOODS.neutral;
 Lv=lp(Lv,talking?Math.min(1,lv*9):0,talking?.3:.06);Mi=lp(Mi,listening?Math.min(1,micLv*6):0,.2);
 Sp=lp(Sp,m.s*(talking?1.7:1),.04);Dm=lp(Dm,m.d,.05);
-A+=dt*.07*Sp*(RM?.3:1);
-const r=Math.min(W,H)*(VISOPEN?.23:.3);
+const k=dt*Sp*(RM?.3:1);A+=k*(SKY==='sun'?.035:.07);T+=k;
+const r=Math.min(W,H)*(VISOPEN?.23:.3)*(SKY==='sun'?.66:1);
 X=lp(X,W/2+(VISOPEN?W*.17:0),.06);Y=lp(Y,H*(VISOPEN?.4:.47),.06);
 const M=mats(A);
-gl.uniform2f(U.uC,X*dpr,(H-Y)*dpr);gl.uniform1f(U.uR,r*dpr);gl.uniform1f(U.uLv,Lv);gl.uniform1f(U.uMic,Mi);gl.uniform1f(U.uDim,Dm);
+gl.uniform2f(U.uC,X*dpr,(H-Y)*dpr);gl.uniform1f(U.uR,r*dpr);gl.uniform1f(U.uT,T);gl.uniform1f(U.uLv,Lv);gl.uniform1f(U.uMic,Mi);gl.uniform1f(U.uDim,Dm);
 gl.uniformMatrix3fv(U.uRot,false,M[0]);gl.uniformMatrix3fv(U.uInv,false,M[1]);
 gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3)}
 AV={start(){size();if(!run){run=true;last=0;raf=requestAnimationFrame(loop)}},stop(){run=false;cancelAnimationFrame(raf)}};AV.start()}
-catch(x){console.warn('[your future] moon',x);cv.remove();orbFallback(stg)}}
+catch(x){console.warn('[your future] sky',x);cv.remove();orbFallback(stg)}}
 render();
 </script>
 </body>
